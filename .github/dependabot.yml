@@ -1,0 +1,19 @@
+version: 2
+
+multi-ecosystem-groups:
+  # uncomment this group when the repository gains app code, and add one `updates` entry per ecosystem and directory with `multi-ecosystem-group: main`
+  # main:
+  #   schedule: { interval: weekly }
+  #   commit-message: { prefix: "deps(main)" }
+  cicd:
+    schedule: { interval: weekly }
+    commit-message: { prefix: "deps(ci)" }
+
+updates:
+  # main: add the ecosystems this repository uses (npm, bun, cargo, gomod, maven, docker, ...) here
+  # cicd: once they exist, cover `/.github/composite/**` (switch `directory` to `directories`) and add a bun entry for `/.ci/scripts`
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ["*"]
+    cooldown: { default-days: 7 }
+    multi-ecosystem-group: cicd
